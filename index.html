@@ -4,6 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>ASRAMA SRMP PUTRA — Pembinaan 4 Pilar SMP SRT 1 Kab. Jember</title>
+
+<!-- PWA Manifest & Theme -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  
   <meta name="author" content="KUFFAL" />
   <meta name="copyright" content="© 2026 KUFFAL" />
   <meta name="description" content="ASRAMA SRMP PUTRA — Sistem Pengasuhan & Pembinaan 4 Pilar Asrama Putra (Kamar 1-4) SMP SRT 1 Kab. Jember — © 2026 KUFFAL" />
@@ -3714,5 +3723,17 @@
 
     initFirebase();
   </script>
+
+<script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./service-worker.js')
+          .then((reg) => console.log('Service Worker terdaftar:', reg.scope))
+          .catch((err) => console.error('Service Worker gagal:', err));
+      });
+    }
+  </script>
+  
 </body>
+ 
 </html>
